@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        
+        body{
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .quiz{
+            border: 2px solid #22819A;
+            border-radius: 10px;
+            box-shadow: 15px 5px 13px rgb(101, 100, 100);
+           min-height: 60vh;
+           min-width:40vw;
+            background-color: #22819A;
+            padding-left: 20px;
+        }
+        .button{
+            background-color: GOLD;
+            color: black;
+            border: 2px solid #22819A;
+            border-radius: 20px;
+            width: 100px;
+            height: 35px;
+            margin-top: 10px;
+            color: black;
+            font-weight: 700;
+            
+        }
+        H1 ,H2{
+            color: white;
+        }
+        input[type="radio"]{
+            accent-color: #22819A;
+              width: 25px;
+  height: 25px;
+        }
+        label{
+            font-size: 20px;
+            color: #fff;
+           
+            
+        }
+      
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+        <div class="quiz">
+            <h1>Choose the right answer</h1>
+            <h2>The value of 2+2 =........</h2>
+            <form>
+                <div>
+            <input type="radio" name="answer" value="4">
+            <label>4</label>
+            </div>
+             <div>
+             <input type="radio" name="answer" value="6">
+            <label>6</label>
+            </div>
+             <div>
+              <input type="radio" name="answer" value="8">
+            <label>8</label>
+            </div>
+             <div>
+              <input type="radio" name="answer" value="9">
+            <label>9</label>
+            </div>
+            <input type="submit" class="button" value="submit">
+            </form>
+        </div>
+   <script>
+    let form=document.querySelector("form")
+    let h2=document.createElement('h2');
+    let quiz=document.getElementsByClassName("quiz")[0]
+quiz.append(h2)
+    form.addEventListener("submit",(e)=>{
+        e.preventDefault()
+        let answer=document.querySelector("input:checked")
+        if(answer && answer.value=="4"){
+            alert(" 4 is True")
+            h2.style.color="YELLOW";
+            h2.textContent="4 is True";
+            
+        }
+        else{
+            alert(`${answer.value} is wrong`)
+             h2.style.color="RED";
+            h2.textContent=`${answer.value} is wrong`;
+        }
+    })
+   </script>
+    
+</body>
+</html>
